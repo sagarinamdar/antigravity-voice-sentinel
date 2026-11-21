@@ -1,19 +1,19 @@
 # Antigravity Voice Sentinel
 
-[![CI Verification](https://github.com/sagarinamdar/antigravity-voice-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/sagarinamdar/antigravity-voice-sentinel/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI Verification](https://github.com/sagarinamdar/antigravity-voice-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/sagarinamdar/antigravity-voice-sentinel/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Speech-to-text prompting, concise summary reporting, and blocked-input stall alerts for Google Antigravity.
 
 ## Problem Statement
 
-Agentic workflows stall when long-running tool runs or human approval gates pause execution unnoticed. Naive idle timeouts produce false positives during legitimate background compilation or test execution.
+Agentic workflows stall silently when interactive tool prompts or human approval gates pause execution unnoticed. Naive idle timeouts produce false positives during legitimate background compilation or test execution.
 
-Antigravity Voice Sentinel introduces a deterministic state machine that monitors tool subprocess states and prompt streaming to:
-1. Prevent false alerts during active builds or tool execution.
-2. Detect interactive prompts and human approval gates via debounced streaming analysis.
-3. Facilitate hands-free interaction using phonetic normalization for voice input.
-4. Deliver condensed task completion summaries through native desktop alerts.
+**Antigravity Voice Sentinel** introduces a deterministic state machine that monitors subprocess lifecycle and prompt streaming to:
+1. **Prevent false alerts** during active builds or long-running tool execution.
+2. **Detect interactive prompts and approval gates** via self-canceling debounced stream analysis.
+3. **Enable hands-free prompting** using lightweight phonetic normalization for technical voice input.
+4. **Deliver condensed task summaries** through native desktop notifications.
 
 ## Architecture
 
@@ -33,20 +33,21 @@ stateDiagram-v2
 ## Repository Structure
 
 - `src/watcher/`: Deterministic state machine (`stallStateMachine.ts`, `stall_detector.py`) managing subprocess immunity and debounce windows.
-- `src/stt/`: Lightweight speech phonetic normalizer (`engine.py`) converting common voice transcriptions to agent syntax.
+- `src/stt/`: Lightweight speech phonetic normalizer (`engine.py`) converting voice transcriptions to agent syntax.
 - `src/notifier/`: Summary extractor (`summary_extractor.py`) and cross-platform alert dispatcher (`dispatcher.py`).
 - `tests/`: Automated unit test suites with native test runners (`stallStateMachine.test.ts`, `test_stall_detector.py`).
 - `assets/`: Demo walkthrough scripts and reference materials.
+- `docs/`: State transition notes and design documentation.
 
 ## Quickstart
 
-Run state machine verification suite with Node.js 22+:
+Run the TypeScript state machine verification suite (Node.js 22+):
 
 ```bash
 node --experimental-strip-types --test tests/stallStateMachine.test.ts
 ```
 
-Run Python component test suite:
+Run the Python component test suite:
 
 ```bash
 python -m pytest tests/test_stall_detector.py
@@ -54,4 +55,8 @@ python -m pytest tests/test_stall_detector.py
 
 ## Related Work
 
-- [enterprise-skill-architecture](https://github.com/sagarinamdar/enterprise-skill-architecture): Dual-pass deterministic governance, local-first ASAN verification and minimal-context governance (VPC/local-model compatible).
+- [enterprise-skill-architecture](https://github.com/sagarinamdar/enterprise-skill-architecture): Deterministic 3-File Skill governance, Dual-Pass Context Audit, and local-first ASAN verification (VPC/local-model compatible) for legacy C++ repositories.
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for full text.
