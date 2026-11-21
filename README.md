@@ -17,7 +17,7 @@ Antigravity Voice Sentinel introduces a deterministic state machine that monitor
 
 ## Architecture
 
-`mermaid
+```mermaid
 stateDiagram-v2
     [*] --> IDLE
     IDLE --> ACTIVE_STREAMING: TASK_STARTED
@@ -28,30 +28,30 @@ stateDiagram-v2
     STALL_DEBOUNCE --> BLOCKED_ALERTED: Debounce Window Elapsed
     BLOCKED_ALERTED --> ACTIVE_STREAMING: USER_RESPONDED
     ACTIVE_STREAMING --> IDLE: TASK_COMPLETED
-`
+```
 
 ## Repository Structure
 
-- src/watcher/: Deterministic state machine (stallStateMachine.ts, stall_detector.py) managing subprocess immunity and debounce windows.
-- src/stt/: Lightweight speech phonetic normalizer (engine.py) converting common voice transcriptions to agent syntax.
-- src/notifier/: Summary extractor (summary_extractor.py) and cross-platform alert dispatcher (dispatcher.py).
-- 	ests/: Automated unit test suites with native test runners (stallStateMachine.test.ts, 	est_stall_detector.py).
-- ssets/: Demo walkthrough scripts and reference materials.
+- `src/watcher/`: Deterministic state machine (`stallStateMachine.ts`, `stall_detector.py`) managing subprocess immunity and debounce windows.
+- `src/stt/`: Lightweight speech phonetic normalizer (`engine.py`) converting common voice transcriptions to agent syntax.
+- `src/notifier/`: Summary extractor (`summary_extractor.py`) and cross-platform alert dispatcher (`dispatcher.py`).
+- `tests/`: Automated unit test suites with native test runners (`stallStateMachine.test.ts`, `test_stall_detector.py`).
+- `assets/`: Demo walkthrough scripts and reference materials.
 
 ## Quickstart
 
 Run state machine verification suite with Node.js 22+:
 
-`ash
+```bash
 node --experimental-strip-types --test tests/stallStateMachine.test.ts
-`
+```
 
 Run Python component test suite:
 
-`ash
+```bash
 python -m pytest tests/test_stall_detector.py
-`
+```
 
 ## Related Work
 
-- [enterprise-skill-architecture](https://github.com/sagarinamdar/enterprise-skill-architecture): Dual-pass deterministic governance and zero-egress context packaging for enterprise agent operations.
+- [enterprise-skill-architecture](https://github.com/sagarinamdar/enterprise-skill-architecture): Dual-pass deterministic governance, local-first ASAN verification and minimal-context governance (VPC/local-model compatible).
