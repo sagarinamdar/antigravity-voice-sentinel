@@ -1,0 +1,27 @@
+﻿name: CI Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Node State Machine Tests
+        run: node --experimental-strip-types --test tests/stallStateMachine.test.ts
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Python Watcher Tests
+        run: |
+          pip install pytest
+          python -m pytest tests/test_stall_detector.py
