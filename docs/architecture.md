@@ -1,4 +1,4 @@
-﻿# Architecture: Antigravity Voice Sentinel
+# Architecture: Antigravity Voice Sentinel
 
 ## Pipeline Overview
 

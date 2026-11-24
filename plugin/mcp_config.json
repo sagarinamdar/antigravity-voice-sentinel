@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sentinel": {
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/bin/sentinel_mcp.py",
+        "--data-dir",
+        "${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

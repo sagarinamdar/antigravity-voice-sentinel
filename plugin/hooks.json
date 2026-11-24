@@ -1,0 +1,34 @@
+{
+  "voice-sentinel-session": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python bin/sentinel_hook.py --event SessionStart",
+        "timeout": 10
+      }
+    ]
+  },
+  "voice-sentinel-watcher": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python bin/sentinel_hook.py --event PostToolUse",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "voice-sentinel-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python bin/sentinel_hook.py --event Stop",
+        "timeout": 15
+      }
+    ]
+  }
+}

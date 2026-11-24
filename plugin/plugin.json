@@ -1,0 +1,19 @@
+{
+  "name": "antigravity-voice-sentinel",
+  "displayName": "Antigravity Voice Sentinel",
+  "version": "0.2.0",
+  "description": "Voice-to-prompt phonetic normalizer, blocked-input stall detector, 3-line summary alerts, and Windows TTS briefings for Antigravity.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Sagar Inamdar"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sagarinamdar/antigravity-voice-sentinel"
+  },
+  "suggestedPrompts": [
+    "Normalize my spoken prompt using Voice Sentinel and summarize recent events",
+    "Analyze this build output for blocked-input stalls using Voice Sentinel",
+    "Enable spoken Microsoft Zira alerts when tasks stall or complete"
+  ]
+}
