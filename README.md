@@ -38,6 +38,8 @@ stateDiagram-v2
 - `tests/`: Automated unit test suites with native test runners (`stallStateMachine.test.ts`, `test_stall_detector.py`).
 - `assets/`: Demo walkthrough scripts and reference materials.
 - `docs/`: State transition notes and design documentation.
+-  - `plugin/`: Packaged Google Antigravity plugin bundle and manifest configuration.
+- `scripts/`: Packaging and validation scripts for local builds and release checks.
 
 ## Quickstart
 
